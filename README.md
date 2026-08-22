@@ -50,38 +50,6 @@ Operational decision assistant powered by verified database tool retrieval with 
 
 ---
 
-## 🏗️ System Architecture
-
-```mermaid
-graph TD
-    A[Public Data Feeds<br/>Open-Meteo / NASA SRTM / CWC] -->|REST & GeoJSON| B[Data Provider Layer]
-    B --> C[FastAPI Async Server<br/>Python 3.12/3.13]
-    
-    subgraph Core Engines
-        D[Scikit-Learn Risk Engine]
-        E[NetworkX Evacuation Solver]
-        F[Deterministic Cascade Simulator]
-        G[Counterfactual Ranking Engine]
-    end
-    
-    C --> Core Engines
-    C --> H[(SQLAlchemy + SQLite / async)]
-    
-    C -->|REST API / CORS| I[Vite + React 18 + TypeScript]
-    
-    subgraph Frontend User Interface
-        J[Command Center Dashboard]
-        K[Live MapLibre GIS Canvas]
-        L[Rehearsal Lab & Counterfactuals]
-        M[PRALAY Grounded Copilot]
-        N[Web Speech Audio Engine]
-    end
-    
-    I --> Frontend User Interface
-```
-
----
-
 ## 🗄️ Database Schema & Data Model
 
 | Table | Entity Purpose | Key Columns |
