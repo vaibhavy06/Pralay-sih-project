@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" width="240" height="60" fill="none">
+  <defs>
+    <linearGradient id="mGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#28a6b8" />
+      <stop offset="100%" stop-color="#126782" />
+    </linearGradient>
+    <linearGradient id="rGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#45a978" />
+      <stop offset="100%" stop-color="#28a6b8" />
+    </linearGradient>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f4f7f8" />
+      <stop offset="100%" stop-color="#9aadb4" />
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(6, 6)">
+    <path d="M 8 38 L 24 8 L 40 38 Z" fill="url(#mGrad)" opacity="0.9" />
+    <path d="M 24 8 L 40 38 L 24 38 Z" fill="#28a6b8" opacity="0.4" />
+    <path d="M 12 12 C 28 4, 38 18, 24 28 L 12 28 Z" fill="none" stroke="url(#rGrad)" stroke-width="4" stroke-linecap="round" />
+    <path d="M 4 38 C 16 34, 28 42, 44 38" fill="none" stroke="url(#rGrad)" stroke-width="3" stroke-linecap="round" />
+    <circle cx="24" cy="8" r="3" fill="#28a6b8" />
+  </g>
+
+  <text x="64" y="35" font-family="Inter, sans-serif" font-weight="900" font-size="26" letter-spacing="2" fill="url(#textGrad)">PRALAY</text>
+  <text x="65" y="48" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="9" letter-spacing="1.5" fill="#28a6b8" opacity="0.9">DISASTER REHEARSAL TWIN</text>
+</svg>

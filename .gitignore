@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+backend/__pycache__/
+__pycache__/
+*.pyc
+
+# Environment & Build Outputs
+.env
+.env.local
+frontend/dist/
+frontend/node_modules/
+.vercel
+*.db
+*.sqlite
+*.sqlite3
+
+# Python & Pytest Cache
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+ENV/
+
+# IDE & System Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

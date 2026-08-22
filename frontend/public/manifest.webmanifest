@@ -1,0 +1,23 @@
+{
+  "short_name": "PRALAY",
+  "name": "PRALAY — Predictive Resilience & Adaptive Life-saving AI",
+  "icons": [
+    {
+      "src": "logo-mark.svg",
+      "type": "image/svg+xml",
+      "sizes": "48x48 192x192 512x512",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "48x48"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#071114",
+  "theme_color": "#071114",
+  "display": "standalone",
+  "orientation": "any",
+  "description": "Cinematic dark disaster decision-support twin & disaster rehearsal platform for Uttarakhand hilly regions."
+}
