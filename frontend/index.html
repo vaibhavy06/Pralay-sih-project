@@ -6,7 +6,12 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#071114" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-    <meta name="description" content="PRALAY — Predictive Resilience & Adaptive Life-saving AI. Cinematic dark disaster decision-support twin & rehearsal platform." />
+    <meta name="description" content="PRALAY — Predictive Resilience & Adaptive Life-saving AI. Disaster decision-support and rehearsal prototype for Himalayan regions. Demo/simulated data, not an official warning system." />
+    <meta property="og:type" content="website" /><meta property="og:title" content="PRALAY — Disaster Rehearsal & Decision Twin" />
+    <meta property="og:description" content="AI-driven disaster monitoring, risk rehearsal and evacuation decision-support prototype." />
+    <meta property="og:image" content="/og-image.svg" /><meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PRALAY" /><meta name="twitter:image" content="/og-image.svg" />
+    <link rel="canonical" href="https://pralay-sih-fixed.vercel.app/" />
     <title>PRALAY — Disaster Rehearsal & Decision Twin</title>
     <!-- Google Fonts: Inter & IBM Plex Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,14 +21,5 @@
   <body class="bg-[#071114] text-[#F4F7F8] antialiased selection:bg-[#28A6B8]/30 selection:text-[#28A6B8]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <script>
-      if ('serviceWorker' in navigator && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js')
-            .then(reg => console.log('PRALAY SW Registered:', reg.scope))
-            .catch(err => console.log('PRALAY SW Registration Failed:', err));
-        });
-      }
-    </script>
   </body>
 </html>

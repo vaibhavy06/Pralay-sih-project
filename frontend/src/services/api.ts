@@ -6,14 +6,18 @@ import {
 
 const API_BASE = '/api/v1';
 
-async function fetchJson<T>(endpoint: string, options?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_BASE}${endpoint}`, {
-    headers: {
-      'Content-Type': 'application/json',
-      ...options?.headers,
-    },
-    ...options,
-  });
+async function fetchJson<T>(endpoint: string, options?: RequestInit, attempt = 0): Promise<T> {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 12000);
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}${endpoint}`, { headers: { 'Content-Type': 'application/json', ...options?.headers }, ...options, signal: ctrl.signal });
+  } catch (e) {
+    clearTimeout(timer);
+    if (attempt < 2 && (!options?.method || options.method === 'GET')) { await new Promise(r => setTimeout(r, 600 * (attempt + 1))); return fetchJson(endpoint, options, attempt + 1); }
+    throw new Error('Network error — PRALAY API unreachable. Check connection and retry.');
+  }
+  clearTimeout(timer);
 
   if (!res.ok) {
     const errorText = await res.text();

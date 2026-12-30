@@ -2,7 +2,7 @@ import re
 from typing import Dict, Any, List, Optional
 from pydantic import BaseModel
 from sqlalchemy.future import select
-from app.db.database import AsyncSessionLocal
+from app.db.database import AsyncSessionLocal, engine, Base
 from app.db.models import Village, Shelter, Incident, RiskAssessment, Bridge, Road
 from app.services.simulation_engine import simulation_engine
 
@@ -70,6 +70,8 @@ class AIAssistant:
         q_lower = query.lower()
 
         try:
+            async with engine.begin() as conn:
+                await conn.run_sync(Base.metadata.create_all)
             async with AsyncSessionLocal() as db:
                 # Tool 1: Highest risk village query
                 if any(w in q_lower for w in ["highest risk", "critical village", "worst village", "vulnerable village", "highest-risk"]):
@@ -203,7 +205,7 @@ class AIAssistant:
                             SourceReference(name="Field Logistics Registry", status="validated")
                         ],
                         confidence="HIGH",
-                        data_status="VALIDATED"
+                        data_status="VALIDATED" if shelters else "DEMO"
                     )
 
                 # Tool 5: Weather or rainfall query

@@ -22,7 +22,7 @@ export const AIAssistantPage: React.FC = () => {
     {
       id: 'init-1',
       sender: 'copilot',
-      answer: 'Good evening, Vaibhav. I am PRALAY Copilot. I answer operational decision queries grounded strictly in validated database records and deterministic simulation engines.',
+      answer: 'Hello, I am PRALAY Copilot (demo). I answer from the prototype database and deterministic simulation engines — verify critical decisions with official sources.',
       sources: [
         { name: 'System Operational Registry', status: 'validated' }
       ],

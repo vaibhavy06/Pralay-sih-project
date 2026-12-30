@@ -33,7 +33,7 @@ export const useStore = create<AppState>((set) => ({
   setTimeMachineOffsetMin: (offset) => set({ timeMachineOffsetMin: offset }),
   themeMode: 'dark',
   toggleThemeMode: () => set((state) => ({ themeMode: state.themeMode === 'dark' ? 'light' : 'dark' })),
-  userName: 'Vaibhav',
+  userName: 'Operator',
   setUserName: (name) => set({ userName: name }),
   userRole: 'Administrator',
   setUserRole: (role) => set({ userRole: role })

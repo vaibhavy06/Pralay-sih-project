@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pralay-sih-fixed.vercel.app/sitemap.xml
