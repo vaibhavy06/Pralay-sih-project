@@ -6,7 +6,7 @@
 
 ### *Don't just predict the disaster. Rehearse it.*
 
-[![Live Demo](https://img.shields.io/badge/LIVE_DEMO-pralay--app.vercel.app-28A6B8?style=for-the-badge&logo=vercel)](https://pralay-app.vercel.app)
+[![Live Demo](https://img.shields.io/badge/LIVE_DEMO-pralay--sih--fixed.vercel.app-28A6B8?style=for-the-badge&logo=vercel)](https://pralay-sih-fixed.vercel.app)
 [![FastAPI Backend](https://img.shields.io/badge/FastAPI-v0.110.0-009688?style=for-the-badge&logo=fastapi)](https://fastapi.tiangolo.com)
 [![React Frontend](https://img.shields.io/badge/React-v18.2-61DAFB?style=for-the-badge&logo=react)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-v5.2-3178C6?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org)
@@ -23,7 +23,22 @@
 
 Unlike static warning systems, PRALAY enables emergency managers and NDMA command directors to **rehearse counterfactual disaster scenarios** before real extreme weather strikes. It fuses terrain elevation models (NASA SRTM), synoptic weather streams (Open-Meteo), soil moisture telemetry, river stage gauges (CWC), network topology, and demographic grids to compute optimal evacuation routes and single-intervention rankings.
 
-🌐 **Live Production Deployment:** [https://pralay-app.vercel.app](https://pralay-app.vercel.app)
+🌐 **Live Production Deployment:** [https://pralay-sih-fixed.vercel.app](https://pralay-sih-fixed.vercel.app)
+
+---
+
+
+## 📸 Screenshots
+
+| Command Center | GIS Risk Map | Simulation Lab |
+| :---: | :---: | :---: |
+| _Screenshot: landing / command-center dashboard_ | _Screenshot: MapLibre risk layers over Uttarakhand_ | _Screenshot: what-if rainfall simulation_ |
+
+> Screenshots coming soon — try the [live demo](https://pralay-sih-fixed.vercel.app) meanwhile.
+
+## ⭐ Support
+
+If PRALAY is useful or interesting to you, please **star this repo** — it helps other students and disaster-tech builders discover it. Feedback and issues are welcome too.
 
 ---
 
@@ -78,6 +93,22 @@ Operational decision assistant powered by verified database tool retrieval with 
 | `POST` | `/api/v1/assistant/query` | Queries PRALAY Grounded Copilot with tool-augmented data retrieval |
 | `GET` | `/api/v1/analytics` | Returns historical incident distributions, severity statistics, and rainfall correlations |
 | `GET` | `/api/v1/providers/status` | Returns operational health status of Weather, River, Telemetry, and System providers |
+
+---
+
+
+## 🧰 Tech Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| Frontend | React 18, TypeScript, Vite, Tailwind CSS |
+| Maps / GIS | MapLibre GL JS, OpenStreetMap tiles |
+| Backend | FastAPI, Python, SQLAlchemy |
+| Data | Open-Meteo (live weather), NASA SRTM, IMD / CWC public records |
+| Routing | NetworkX (Dijkstra evacuation routes) |
+| Deployment | Vercel (frontend + Python API), Docker Compose for local |
+
+> **Honest DEMO note:** Live weather comes from Open-Meteo. Risk scores, simulations and shelter data are prototype/demo data for rehearsal — clearly labelled in the UI. PRALAY is not an official warning system; always follow IMD / NDMA / state authority alerts.
 
 ---
 
@@ -146,3 +177,11 @@ cd frontend && npm run build
 PRALAY is distributed under the MIT License. Grounded datasets are compiled from IMD (India Meteorological Department), NASA SRTM 30m DEM, CWC (Central Water Commission), and USDMA (Uttarakhand State Disaster Management Authority) public records.
 
 > **Disclaimer**: *PRALAY is a decision-support prototype built for disaster rehearsal and does not replace official government emergency alerts.*
+
+## Production deployment (fixed build)
+
+- Frontend: React/Vite in `frontend/`; backend: FastAPI in `backend/`, exposed on Vercel via `api/index.py`.
+- Local: `cd frontend && npm install && npm run dev` and `cd backend && pip install -r requirements.txt && uvicorn app.main:app --port 8001`.
+- Env: copy `.env.example`; set a long random `SECRET_KEY`, `CORS_ORIGINS` to your exact frontend origin(s), optional `DATABASE_URL` (Postgres for persistence; SQLite in /tmp on Vercel resets), `DEMO_MODE`.
+- Deploy: import repo root in Vercel (root `vercel.json` builds frontend + Python API), set env vars, deploy. Verify `/health`, `/api/v1/risk/villages`, and main routes.
+- Honesty: simulated/demo data is labelled in UI. Not an official warning system.

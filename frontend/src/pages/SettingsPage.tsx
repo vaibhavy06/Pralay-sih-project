@@ -59,7 +59,7 @@ export const SettingsPage: React.FC = () => {
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-sm font-bold text-white">Active User Role</h2>
-              <p className="text-xs text-slate-400">RBAC Role Permissions: ADMIN, ANALYST, OPERATOR, VIEWER</p>
+              <p className="text-xs text-slate-400">Demo role switcher for UI preview only — not real access control. Server auth must enforce roles in production.</p>
             </div>
             <select
               value={userRole}
@@ -81,8 +81,7 @@ export const SettingsPage: React.FC = () => {
             <span>MODEL CARD & SCIENTIFIC SPECIFICATIONS</span>
           </div>
           <p className="text-xs text-slate-300 leading-relaxed">
-            Model: <b>PRALAY-Himalaya-RF-v1.2</b> (Trained on 1,420 Himalayan precipitation & slope events).
-            Evaluated Metrics: Precision 91.2%, Recall 94.5%, ROC-AUC 0.96.
+            Model: <b>prototype rule-based risk engine</b>. No validated precision/recall/AUC is claimed until evaluated on held-out official data.
           </p>
           <p className="text-[11px] text-slate-400 font-mono italic pt-1">
             * PRALAY is a decision-support prototype and must not be treated as a replacement for official emergency-management warning systems.
